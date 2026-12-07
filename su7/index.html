@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automotive 3D Workshop · 小米 SU7 Max</title>
+  <meta name="description" content="汽车三维交互工坊：探索小米 SU7 Max 的车身配色、车辆灯光、开合动作与结构拆解。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23087e8a'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-family='sans-serif' font-size='15'%3ESU7%3C/text%3E%3C/svg%3E">
+</head>
+<body data-environment="studio">
+  <main class="workshop">
+    <section class="stage" aria-label="三维模型展示">
+      <header class="hero">
+        <nav class="su7-project-nav" aria-label="车型导航"><a href="../">保时捷 911 RSR</a><span aria-current="page">小米 SU7 Max</span></nav>
+        <p class="eyebrow">AUTOMOTIVE 3D WORKSHOP · 汽车三维交互工坊</p><h1 id="title">小米 SU7 Max</h1>
+        <p id="description">首代 Max 模型 · 车身配色 · 灯光与声音演示 · 内部拆解回装</p>
+        <p class="spec-strip">4997 × 1963 × 1440 mm（宽不含后视镜）&nbsp; · &nbsp;轴距 3000 mm&nbsp; · &nbsp;20 英寸梅花轮圈</p></header>
+      <div id="canvas-host"></div>
+      <div id="loading" role="status">正在加载模型…</div>
+      <button id="panel-toggle" type="button" class="panel-switch" aria-controls="control-panel" aria-expanded="true">交互控制</button>
+      <nav class="views" aria-label="模型视角">
+        <button data-view="hero" class="active" aria-pressed="true">透视</button><button data-view="front" aria-pressed="false">正面</button>
+        <button data-view="side" aria-pressed="false">侧面</button><button data-view="rear" aria-pressed="false">背面</button>
+      </nav>
+      <div class="stage-foot"><span>拖动旋转 · 滚轮缩放 · 点击查看部件</span><span id="part-count"></span></div>
+    </section>
+    <aside class="panel" id="control-panel" aria-label="交互控制">
+      <div class="panel-heading"><span class="accent-dot"></span><span>交互控制</span><button id="panel-close" type="button" class="panel-switch" aria-label="收起交互控制" aria-controls="control-panel">收起</button></div>
+      <nav class="panel-tabs" aria-label="控制面板">
+        <button type="button" data-panel-tab="colors" class="active" aria-pressed="true">配色</button>
+        <button type="button" data-panel-tab="vehicle" aria-pressed="false">车辆</button>
+        <button type="button" data-panel-tab="assembly" aria-pressed="false">拆解</button>
+        <button type="button" data-panel-tab="evidence" aria-pressed="false">资料</button>
+      </nav>
+      <section id="representations-section" hidden>
+        <p class="section-label">表现形式</p>
+        <nav id="representations" class="representations" aria-label="切换模型表现形式"></nav>
+      </section>
+      <section data-panel="vehicle" class="scene-switch" hidden>
+        <p class="section-label" id="scene-heading">展示背景</p>
+        <div class="vehicle-buttons" role="group" aria-labelledby="scene-heading">
+          <button type="button" data-environment="studio" class="active" aria-pressed="true">摄影棚</button>
+          <button type="button" data-environment="showroom" aria-pressed="false">深色展厅</button>
+          <button type="button" data-environment="outdoor" aria-pressed="false">户外公路</button>
+        </div>
+        <span id="environment-label" class="visually-hidden" role="status">摄影棚</span>
+        <div class="vehicle-buttons"><button id="scene-lighting" type="button" aria-pressed="true">场景照明 · 开</button></div>
+        <p class="section-label" id="storage-heading">储物空间</p>
+        <div class="vehicle-buttons" role="group" aria-labelledby="storage-heading">
+          <button type="button" data-quick-action="open-bonnet" aria-pressed="false">前备箱</button>
+          <button type="button" data-quick-action="open-trunk" aria-pressed="false">后备箱</button>
+        </div>
+      </section>
+      <div id="vehicle-controls"></div>
+      <section data-panel="assembly" hidden><p class="section-label">01 — 结构</p><h2>从整体，到每个细节</h2>
+        <div class="stages"><button data-stage="0" class="active">完整模型</button>
+          <button data-stage="1">总成拆解</button><button data-stage="2">全部分件</button></div>
+        <button id="assemble" class="primary" disabled>自动组装</button>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <p id="assembly-status" class="small">切换到全部分件后，可逐件自动回装。</p>
+      </section>
+      <section id="actions-section" data-panels="vehicle assembly" hidden><p class="section-label">开合与检修</p><div id="actions" class="actions"></div></section>
+      <section class="inspection-section" data-panel="assembly" hidden><p class="section-label">观察范围</p><h2>按总成检查</h2>
+        <div id="group-filters" class="group-filters" role="group" aria-label="显示总成"></div>
+        <div class="view-modes" role="group" aria-label="快速检查视图">
+          <button type="button" data-display-mode="all" class="active">整车</button>
+          <button type="button" data-display-mode="interior">座舱 / 内部</button>
+          <button type="button" data-display-mode="underbody">底盘</button>
+        </div>
+      </section>
+      <section data-panel="assembly" hidden><p class="section-label">内部近景</p>
+        <div class="inspection-presets actions">
+          <button type="button" data-inspect="battery">电池 / CCS</button>
+          <button type="button" data-inspect="powertrain">电驱 / 电控</button>
+          <button type="button" data-inspect="suspension">悬架 / 制动</button>
+          <button type="button" data-inspect="interior">座舱</button>
+        </div></section>
+      <section class="selection-panel"><p class="section-label">部件观察</p><h3 id="selection-title">选择一个部件</h3>
+        <p id="selection-info" class="small">点击模型，查看名称、总成和证据等级。</p></section>
+      <section class="evidence-section" data-panel="evidence" hidden>
+        <p class="section-label">证据与边界</p>
+        <p id="evidence-summary" class="small">外形按官方尺寸与公开多视图资料建立；无法从资料确认的内件会保留“推定”标记。</p>
+        <div id="evidence-links"></div>
+        <p class="small">配色用于首代 Max 模型的外观预览。内部结构依据公开资料表达，无法确认的尺寸与部件保留推定标记。</p>
+      </section>
+      <section class="display-options"><label><input id="autorotate" type="checkbox"> 缓慢环绕</label>
+        <button id="reset-view">重新取景</button></section>
+      <footer><p id="credit"></p><span>AUTOMOTIVE 3D WORKSHOP</span></footer>
+    </aside>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

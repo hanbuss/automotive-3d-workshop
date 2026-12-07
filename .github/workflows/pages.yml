@@ -1,4 +1,4 @@
-name: Test and deploy workshop
+name: Test and deploy automotive workshop
 
 on:
   push:
@@ -30,6 +30,8 @@ jobs:
         run: npm test
       - name: Build static site
         run: npm run build
+      - name: Verify publication scope
+        run: npm run check:publish
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

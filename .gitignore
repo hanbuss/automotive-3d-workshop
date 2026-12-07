@@ -17,3 +17,25 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# Only the explicit publication inventory is permitted in this repository.
+*.blend
+*.blend[0-9]
+*.py
+*.ps1
+*.sqlite*
+*.db
+*.p12
+*.pfx
+*.map
+blender/
+scenes/
+reports/
+evidence/
+private/
+backups/
+publication-audit/
+model-brief.json
+product-spec.json
+surface-checks.json
+reference-plan.json

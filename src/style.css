@@ -40,6 +40,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .brand-divider { color: #b8bdb3; font-weight: 400; padding: 0 9px; }
 .edition { font-size: 9px; color: var(--muted); letter-spacing: .15em; margin-left: 7px; border-left: 1px solid var(--line); padding-left: 20px; }
 .topbar-right { gap: 28px; }
+.showcase-link { color: inherit; font-size: 12px; text-decoration: none; white-space: nowrap; }
+.showcase-link:hover, .showcase-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .system-status { display: flex; align-items: center; gap: 8px; color: #697265; font-size: 11px; }
 .status-dot { height: 6px; width: 6px; border-radius: 50%; background: #8f968b; }
 .system-status.is-running .status-dot, body:has(#engine-toggle[aria-pressed="true"]) .status-dot { background: #477e53; box-shadow: 0 0 0 3px #477e5315; }
