@@ -4,9 +4,9 @@
 
 一个可以驾驶、观察、拆解与重新装配的 Three.js 机械互动项目。基于社区制作的 911 RSR 积木模型，探索 **1,657 件独立部件**如何协同工作。
 
-**[打开在线工坊 →](https://hanbuss.github.io/porsche-911-rsr-workshop/)** · [操作方式](#操作方式) · [本地运行](#本地运行) · [来源与权利](#来源与权利)
+**[打开在线工坊 →](https://hanbuss.github.io/automotive-3d-workshop/)** · [操作方式](#操作方式) · [本地运行](#本地运行) · [来源与权利](#来源与权利)
 
-[![Test and deploy workshop](https://github.com/hanbuss/porsche-911-rsr-workshop/actions/workflows/pages.yml/badge.svg)](https://github.com/hanbuss/porsche-911-rsr-workshop/actions/workflows/pages.yml)
+[![Test and deploy workshop](https://github.com/hanbuss/automotive-3d-workshop/actions/workflows/pages.yml/badge.svg)](https://github.com/hanbuss/automotive-3d-workshop/actions/workflows/pages.yml)
 
 ![完整车型的实际渲染](../public/gallery/exterior.webp)
 
@@ -47,8 +47,8 @@
 需要 **Node.js 22.12+**、支持 WebGL 2 的现代浏览器。
 
 ```sh
-git clone https://github.com/hanbuss/porsche-911-rsr-workshop.git
-cd porsche-911-rsr-workshop
+git clone https://github.com/hanbuss/automotive-3d-workshop.git
+cd automotive-3d-workshop
 npm ci
 npm run dev
 ```

@@ -7,7 +7,7 @@ import { createShowcaseEnvironments, prepareEnvironmentGeometry } from '../su7/s
 import { VehicleState, VehicleLights, paintMaterials, applyPaint, applyInterior } from '../su7/src/vehicle-controls.js';
 import { VehicleAudio } from '../su7/src/vehicle-audio.js';
 
-globalThis.location = new URL('https://hanbuss.github.io/porsche-911-rsr-workshop/su7/');
+globalThis.location = new URL('https://hanbuss.github.io/automotive-3d-workshop/su7/');
 
 function assets() {
   const root = new THREE.Group();
@@ -34,8 +34,8 @@ function setup(assetLoader = async () => assets()) {
 test('SU7 assets stay under their own directory in dev and deployed URLs', () => {
   const chosen = { id: 'default', asset: 'model.glb', manifest: 'model.manifest.json' };
   for (const page of ['http://localhost:4180/su7/',
-    'https://hanbuss.github.io/porsche-911-rsr-workshop/su7/',
-    'https://hanbuss.github.io/porsche-911-rsr-workshop/su7/index.html?model=default']) {
+    'https://hanbuss.github.io/automotive-3d-workshop/su7/',
+    'https://hanbuss.github.io/automotive-3d-workshop/su7/index.html?model=default']) {
     const resolved = representationAssets(chosen, new URL('./assets/', page), page);
     assert.equal(new URL(resolved.asset).pathname, new URL('./assets/model.glb', page).pathname);
     assert.equal(new URL(resolved.manifest).pathname, new URL('./assets/model.manifest.json', page).pathname);

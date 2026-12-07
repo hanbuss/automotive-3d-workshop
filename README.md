@@ -2,7 +2,7 @@
 
 在浏览器中探索车辆外观、座舱、灯光和机械结构的 Three.js 互动展示。项目包含 Porsche 911 RSR 积木机械模型与小米 SU7 Max 数字车型，两款车型使用独立页面和资源。
 
-**[保时捷 911 RSR 在线演示](https://hanbuss.github.io/porsche-911-rsr-workshop/)** · **[小米 SU7 Max 在线演示](https://hanbuss.github.io/porsche-911-rsr-workshop/su7/)**
+**[保时捷 911 RSR 在线演示](https://hanbuss.github.io/automotive-3d-workshop/)** · **[小米 SU7 Max 在线演示](https://hanbuss.github.io/automotive-3d-workshop/su7/)**
 
 ## 展示内容
 
@@ -40,8 +40,8 @@ SU7 的内部结构、灯光配光和材料参数是参考重建与演示拟合�
 需要 Node.js 22.12+ 和支持 WebGL 2 的浏览器。
 
 ```sh
-git clone https://github.com/hanbuss/porsche-911-rsr-workshop.git
-cd porsche-911-rsr-workshop
+git clone https://github.com/hanbuss/automotive-3d-workshop.git
+cd automotive-3d-workshop
 npm ci
 npm test
 npm run build
@@ -73,7 +73,7 @@ scripts/                       静态服务与发布清单检查
 
 精确文件清单见 [publication-allowlist.json](publication-allowlist.json)，范围说明见 [发布范围](docs/PUBLISH_SCOPE.md)。CI 在构建后检查清单、文件类型、运行元数据、模型内嵌内容和产物。构建不输出 source map。
 
-推送 `main` 后沿用现有 GitHub Actions 工作流部署 `dist/` 到 Pages。仓库地址和原有提交历史保留，原根页面继续提供 Porsche 展示，新增 SU7 位于 `/su7/`。
+推送 `main` 后沿用现有 GitHub Actions 工作流部署 `dist/` 到 Pages。仓库名为 `automotive-3d-workshop`，原有提交历史保留；根页面提供 Porsche 展示，SU7 位于 `/su7/`。
 
 ## 来源与使用条件
 
